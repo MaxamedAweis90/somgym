@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-somblue: #3b82f6;
+  --color-somred: #ef4444;
+  --color-somgreen: #10b981;
+  --color-somdark: #121417; /* Very dark grayish blue for sidebar */
+  --color-somcard: #ffffff; /* White cards */
+  --color-somlight: #f5f6f8; /* Very light gray dashboard background */
+  --color-somaccent: #c6f14b; /* Vibrant lime green for highlights */
+  --color-somtext-dark: #111827;
+  --color-somtext-muted: #6b7280;
+}
+
+:root {
+  --background: #b6e45f; /* Outer presentation background from image */
+  --foreground: #111827;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
