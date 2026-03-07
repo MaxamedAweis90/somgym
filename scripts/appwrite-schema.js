@@ -21,7 +21,20 @@ const DATABASE_ID = 'somgym_db';
 async function setupSchema() {
     console.log("🏋️‍♂️ Starting SOMGYM Appwrite Schema Setup...");
 
+    const forceReset = process.argv.includes('--force');
+
     try {
+        if (forceReset) {
+            console.log("⚠️ Force reset enabled. Deleting existing database...");
+            try {
+                await databases.delete(DATABASE_ID);
+                console.log("♻️ Database deleted.");
+                await new Promise(resolve => setTimeout(resolve, 2000)); // Wait for deletion
+            } catch (delErr) {
+                // Ignore if it doesn't exist
+            }
+        }
+
         // 1. Create Database
         await databases.create(DATABASE_ID, 'SOMGYM Main Database');
         console.log("✅ Database created.");
@@ -37,13 +50,19 @@ async function setupSchema() {
             name: 'Users (Profiles)',
             attributes: [
                 { type: 'string', key: 'userId', size: 255, required: true },
-                { type: 'string', key: 'role', size: 20, required: true }, // MAIN_ADMIN, ADMIN, DESK, TRAINER, MEMBER
+                { 
+                    type: 'enum', 
+                    key: 'role', 
+                    elements: ['MAIN_ADMIN', 'ADMIN', 'DESK', 'TRAINER', 'MEMBER'], 
+                    required: true 
+                },
                 { type: 'string', key: 'name', size: 255, required: true },
                 { type: 'string', key: 'email', size: 255, required: false },
                 { type: 'string', key: 'phone', size: 20, required: false },
              ],
              indexes: [
-                { key: 'roleIndex', type: 'key', attributes: ['role'] }
+                { key: 'roleIndex', type: 'key', attributes: ['role'] },
+                { key: 'userIdIndex', type: 'key', attributes: ['userId'] }
              ]
         },
         {
@@ -51,10 +70,23 @@ async function setupSchema() {
             name: 'Members Tracking',
             attributes: [
                 { type: 'string', key: 'userId', size: 255, required: true }, // FK to users
-                { type: 'string', key: 'goal', size: 50, required: true }, // WEIGHT_LOSS, MUSCLE_GAIN, MAINTENANCE
+                { 
+                    type: 'enum', 
+                    key: 'goal', 
+                    elements: ['WEIGHT_LOSS', 'MUSCLE_GAIN', 'MAINTENANCE'], 
+                    required: true 
+                },
                 { type: 'string', key: 'trainerId', size: 255, required: false }, // Assigned trainer
                 { type: 'boolean', key: 'whatsappConnected', required: false, default: false },
-                { type: 'string', key: 'membershipStatus', size: 20, required: true } // ACTIVE, EXPIRED, PENDING
+                { 
+                    type: 'enum', 
+                    key: 'membershipStatus', 
+                    elements: ['ACTIVE', 'EXPIRED', 'PENDING'], 
+                    required: true 
+                }
+            ],
+            indexes: [
+                { key: 'userIdIndex', type: 'key', attributes: ['userId'] }
             ]
         },
         {
@@ -63,7 +95,12 @@ async function setupSchema() {
             attributes: [
                 { type: 'string', key: 'memberId', size: 255, required: true },
                 { type: 'datetime', key: 'timestamp', required: true },
-                { type: 'string', key: 'status', size: 20, required: true } // CHECK_IN, CHECK_OUT
+                { 
+                    type: 'enum', 
+                    key: 'status', 
+                    elements: ['CHECK_IN', 'CHECK_OUT'], 
+                    required: true 
+                }
             ]
         }
     ];
@@ -88,6 +125,9 @@ async function setupSchema() {
                     await databases.createBooleanAttribute(DATABASE_ID, schema.id, attr.key, attr.required, attr.default);
                 } else if (attr.type === 'datetime') {
                     await databases.createDatetimeAttribute(DATABASE_ID, schema.id, attr.key, attr.required);
+                } else if (attr.type === 'enum') {
+                    // signature: createEnumAttribute(databaseId, collectionId, key, elements, required, default, array)
+                    await databases.createEnumAttribute(DATABASE_ID, schema.id, attr.key, attr.elements, attr.required);
                 }
                 console.log(`  ➕ Added attribute [${attr.key}] to [${schema.id}]`);
                 await new Promise(resolve => setTimeout(resolve, 500)); // Rate limit buffer

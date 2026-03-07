@@ -1,3 +1,5 @@
+"use client";
+
 export default function OwnerPortal() {
   return (
     <div className="min-h-screen bg-somdark text-white p-8">

@@ -1,3 +1,5 @@
+"use client";
+
 export default function TrainerPortal() {
   const members = [
     { id: 1, name: "David Johnson", goal: "Muscle Gain", color: "bg-somred", border: "border-somred" },

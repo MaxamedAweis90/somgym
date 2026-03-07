@@ -6,7 +6,7 @@ This guide will walk you through the manual steps required to connect your Next.
 
 ## 🏗️ Step 1: Create Your Appwrite Project
 
-1. **Sign in** to your [Appwrite Cloud Console](https://cloud.appwrite.io) (or your self-hosted instance). 
+1. **Sign in** to your [Appwrite Cloud Console](https://cloud.appwrite.io) (or your self-hosted instance).
 2. Click **Create Project**.
 3. Name the project **"SOMGYM"** and click **Create**.
 4. In the Project Dashboard, scroll down to find your **Project ID** and **API Endpoint** (usually `https://cloud.appwrite.io/v1`).
@@ -69,13 +69,13 @@ To trigger WhatsApp messages (e.g., when a user checks in or registers), you mus
 1. Go to the [Meta Developer Portal](https://developers.facebook.com/).
 2. Click **My Apps** > **Create App** > **Other** > **Business**.
 3. Scroll down in your app dashboard to add **WhatsApp** and click **Set Up**.
-4. You will be provided with a **Temporary Access Token** and a **Phone Number ID**. 
+4. You will be provided with a **Temporary Access Token** and a **Phone Number ID**.
 5. Add these to your `.env` file:
    ```env
    WHATSAPP_API_TOKEN=your_facebook_temporary_token
    WHATSAPP_PHONE_NUMBER_ID=your_test_phone_number_id
    ```
-6. *Note: You must verify destination phone numbers in the Meta console if you are using the free Sandbox testing account before it will successfully send a message.*
+6. _Note: You must verify destination phone numbers in the Meta console if you are using the free Sandbox testing account before it will successfully send a message._
 
 ---
 
@@ -88,7 +88,7 @@ The script `scripts/appwrite-whatsapp-function.js` is meant to be hosted directl
 3. In the Function settings, find the **Events** section.
 4. Add the following Event to trigger the function automatically whenever a new row is added to the `members` database:
    ```text
-   databases.somgym_db.collections.members.documents.*.create
+   databases.somgym_db.collections.members.documents.*.creategit
    ```
 5. Click **Variables** in the function settings and add your WhatsApp `.env` secrets:
    - `WHATSAPP_API_TOKEN`

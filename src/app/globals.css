@@ -4,17 +4,17 @@
   --color-somblue: #3b82f6;
   --color-somred: #ef4444;
   --color-somgreen: #10b981;
-  --color-somdark: #121417; /* Very dark grayish blue for sidebar */
+  --color-somdark: #000000; /* Pure Black Sidebar */
   --color-somcard: #ffffff; /* White cards */
-  --color-somlight: #f5f6f8; /* Very light gray dashboard background */
-  --color-somaccent: #c6f14b; /* Vibrant lime green for highlights */
+  --color-somlight: #e5e7eb; /* Silverish gray for dashboard inner background */
+  --color-somaccent: #9ca3af; /* Sleek silver highlight instead of lime green */
   --color-somtext-dark: #111827;
   --color-somtext-muted: #6b7280;
 }
 
 :root {
-  --background: #b6e45f; /* Outer presentation background from image */
-  --foreground: #111827;
+  --background: #1f2229; /* Dark silver outer presentation background */
+  --foreground: #e5e7eb; /* Light silver text */
 }
 
 body {
